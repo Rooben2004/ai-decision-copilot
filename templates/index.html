@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Decision Copilot</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌌</text></svg>">
+
+</head>
+<body>
+
+<!-- Background video -->
+<video autoplay muted loop id="bg-video">
+    <source src="/static/space_bg.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+    <h1>🌌 AI Decision Copilot</h1>
+    <p>Upload data. Let AI think. Get better decisions.</p>
+
+    <!-- Upload form -->
+    <form method="POST" enctype="multipart/form-data" class="glass">
+        <input type="file" name="file" required>
+        <button type="submit">Run Analysis</button>
+    </form>
+
+    {% if result %}
+
+    <!-- Dataset Info -->
+    <div class="glass">
+        <h2>📌 Dataset Info</h2>
+        <p>Rows: {{ result.num_rows }}</p>
+        <p>Columns: {{ result.num_cols }}</p>
+    </div>
+
+    <!-- Recommendation -->
+    <div class="glass">
+        <h2>🧠 AI Recommendation</h2>
+        <p><strong>{{ result.best_option }}</strong></p>
+        <p>Confidence: {{ result.confidence }}%</p>
+    </div>
+
+    <!-- Simulation Results -->
+    <div class="glass">
+        <h2>📈 Simulation Results</h2>
+        <table>
+            <tr>
+                <th>Option</th>
+                <th>Expected</th>
+                <th>Risk</th>
+                <th>Worst Case</th>
+            </tr>
+            {% for row in result.simulation %}
+            <tr>
+                <td>{{ row.option }}</td>
+                <td>{{ row.expected }}</td>
+                <td>{{ row.risk }}</td>
+                <td>{{ row.worst_case }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- Ranked Decisions -->
+    <div class="glass">
+        <h2>🏆 Ranked Decisions</h2>
+        <table>
+            <tr>
+                <th>Option</th>
+                <th>Expected</th>
+                <th>Risk</th>
+                <th>Worst Case</th>
+                <th>Score</th>
+            </tr>
+            {% for row in result.ranked %}
+            <tr>
+                <td>{{ row.option }}</td>
+                <td>{{ row.expected }}</td>
+                <td>{{ row.risk }}</td>
+                <td>{{ row.worst_case }}</td>
+                <td>{{ row.score }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <!-- Explanation -->
+    <div class="glass">
+        <h2>📖 Explanation</h2>
+        <p>{{ result.explanation.why_best }}</p>
+        <p>{{ result.explanation.risk_note }}</p>
+    </div>
+
+    {% endif %}
+</div>
+
+</body>
+</html>
