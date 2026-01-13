@@ -1,5 +1,9 @@
 from flask import Flask, render_template, request
 import pandas as pd
+import os
+import time
+import threading
+import requests
 
 # Import your existing logic
 from core.data_profiler import DataProfiler
@@ -94,7 +98,15 @@ def index():
 
 
     return render_template("index.html", result=result)
-
-
+def ping_flask():
+    while True:
+        try:
+            # Get the current URL from the environment or use a default
+            url = "https://ai-decision-copilot-wczx.onrender.com"  # Replace with your actual Render URL
+            response = requests.get(url, timeout=5)  # Add timeout
+            print(f"Ping sent! Status: {response.status_code}")
+        except Exception as e:
+            print(f"Warning: Error pinging: {e}")
+        time.sleep(10)  
 if __name__ == "__main__":
     app.run(debug=True)
