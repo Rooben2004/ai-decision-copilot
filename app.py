@@ -107,6 +107,6 @@ def ping_flask():
             print(f"Ping sent! Status: {response.status_code}")
         except Exception as e:
             print(f"Warning: Error pinging: {e}")
-        time.sleep(10)  
+        time.sleep(840)  
 if __name__ == "__main__":
     app.run(debug=True)
